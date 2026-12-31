@@ -1,0 +1,60 @@
+# Private credentials
+/config/database.php
+/config/mail.local.php
+/mail_config.php
+/config/ocr_config.php
+.env
+.env.*
+*.env
+
+# Backups and database dumps
+/backups/
+
+# Development tools
+/.freebuff/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Legacy development copies
+/backup_ui_original/
+/PHPMailer/src/send_otp.php
+
+# Android generated build files
+/android/**/build/
+/android/**/.gradle/
+/android/**/.kotlin/
+/android/.gradle/
+/android/local.properties
+/android/**/local.properties
+
+# Android private signing files
+/android/**/keystore/
+/android/**/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Android distribution outputs
+*.apk
+*.aab
+
+# Temporary Android scripts
+/android/**/.download_sysimg.sh
+/android/**/.resume_sysimg.sh
+
+# Local-only and test files
+/stop
+/tests/mail_probe.php
+/tests/__piggy_worker.php
+/tests/receipt_test.png
+/tests/receipt_test.date.txt
+/tests/blank_test.png
+/.otp_capture_enabled
+/otp_test_capture.txt
+/login_link_test_capture.txt

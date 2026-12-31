@@ -1,0 +1,25 @@
+-- ============================================================
+-- Expense Tracker — Onboarding / email verification migration
+-- ============================================================
+-- Adds onboarding progress columns to `users`:
+--   onboarding_completed   0 = must finish onboarding, 1 = done
+--   onboarding_step        'profile' | 'bank' | 'done'
+--   onboarding_completed_at
+--
+-- `users.email_verified` already exists (base_schema.sql) and is used to
+-- block dashboard access until the registration OTP is verified.
+--
+-- Apply (recommended — checks for existing columns before changing anything):
+--   C:\xampp\php\php.exe tests\apply_migration.php
+--
+-- The runner also marks existing accounts (created before email verification
+-- existed) as verified and onboarding-complete, so they keep going straight
+-- to the dashboard after login.
+--
+-- Manual apply (run once on an older database):
+-- ALTER TABLE `users` ADD COLUMN `onboarding_completed` tinyint(1) NOT NULL DEFAULT 0 AFTER `mobile_number`;
+-- ALTER TABLE `users` ADD COLUMN `onboarding_step` varchar(20) NOT NULL DEFAULT 'profile' AFTER `onboarding_completed`;
+-- ALTER TABLE `users` ADD COLUMN `onboarding_completed_at` datetime DEFAULT NULL AFTER `onboarding_step`;
+-- UPDATE `users` SET `email_verified` = 1, `onboarding_completed` = 1,
+--   `onboarding_step` = 'done', `onboarding_completed_at` = NOW()
+--   WHERE `onboarding_completed` = 0;
